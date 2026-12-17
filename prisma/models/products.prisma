@@ -1,0 +1,25 @@
+// دسته‌بندی محصولات
+model Category {
+    id        String    @id @default(cuid())
+    name      String
+    slug      String    @unique
+    image     String?
+    products  Product[]
+    createdAt DateTime  @default(now())
+}
+
+// محصولات فروشگاه
+model Product {
+    id          String     @id @default(cuid())
+    title       String
+    description String?
+    slug        String     @unique
+    price       Float
+    stock       Int        @default(0)
+    images      String[] // آرایه‌ای از آدرس تصاویر
+    categoryId  String
+    category    Category   @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+    createdAt   DateTime   @default(now())
+    updatedAt   DateTime   @updatedAt
+    cartItems   CartItem[]
+}
